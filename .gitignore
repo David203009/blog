@@ -1,0 +1,12 @@
+# python
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+
+# environment
+env/
+venv/
+ENV/
+venv.bak/
+venv.bak/
