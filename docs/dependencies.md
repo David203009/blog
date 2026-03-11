@@ -21,3 +21,5 @@ other commands
 > alembic history        # ver historial de migraciones
 > alembic downgrade -1   # revertir la última migración
 ```
+## Pydantic
+
