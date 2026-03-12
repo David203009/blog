@@ -4,6 +4,7 @@ from sqlalchemy.exc import IntegrityError
 from src.api.posts import router as posts_router
 from src.api.users import router as users_router
 from src.api.categories import router as categories_router
+from src.api.auth import router as auth_router
 
 app = FastAPI(title="Blog Api", version="1.0.0", description="A simple blog API built with FastAPI")
 
@@ -21,6 +22,7 @@ async def general_error_handler(request, exc):
         content={"detail": "Internal server error"}
     )
 
-app.include_router(posts_router, prefix="/api/v1")
+app.include_router(auth_router, prefix="/api/v1")
 app.include_router(users_router, prefix="/api/v1")
 app.include_router(categories_router, prefix="/api/v1")
+app.include_router(posts_router, prefix="/api/v1")

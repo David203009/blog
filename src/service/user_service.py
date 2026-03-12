@@ -2,6 +2,8 @@ from src.domain.models.user_model import User
 from sqlalchemy import select
 from fastapi import HTTPException
 
+from src.core.security import hash_password
+
 async def get_users(db):
     res = await db.execute(select(User))
     return res.scalars().all()
@@ -17,6 +19,7 @@ async def get_user_by_id(user_id, db):
 
 async def create_user(user, db):
     new_user = User(**user.model_dump())
+    new_user.password_hash = hash_password(new_user.password_hash)
     db.add(new_user)
     await db.flush()
     await db.refresh(new_user)
