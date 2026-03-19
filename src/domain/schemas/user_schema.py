@@ -7,8 +7,6 @@ class UserCreate(BaseModel):
     name: str | None = None
     last_name: str | None = None
     avatar_url: str | None = None
-    created_at: int
-    updated_at: int
 
 class UpdateUser(BaseModel):
     username: str | None = None
@@ -19,7 +17,6 @@ class UpdateUser(BaseModel):
     avatar_url: str | None = None
     is_active: int | None = None
     is_admin: int | None = None
-    updated_at: int | None = None
 
 class UserResponse(BaseModel):
     id: int
@@ -30,5 +27,3 @@ class UserResponse(BaseModel):
     avatar_url: str | None = None
     is_active: int
     is_admin: int
-    created_at: int
-    updated_at: int

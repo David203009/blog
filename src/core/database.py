@@ -1,7 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
 from sqlalchemy.orm import DeclarativeBase
 
-DATABASE_URL = "postgresql+asyncpg://admin:merienda%40123@localhost:5433/blog_db"
+from src.core.config import DATABASE_URL
 
 engine = create_async_engine(DATABASE_URL, echo=True, pool_pre_ping=True)
 

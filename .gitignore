@@ -10,3 +10,6 @@ venv/
 ENV/
 venv.bak/
 venv.bak/
+
+**/*.env
+!.env.example

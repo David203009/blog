@@ -14,7 +14,7 @@ async def login(data, db):
     if not user.is_active:
         raise HTTPException(status_code=400, detail="Inactive user")
     
-    token = create_access_token(data={"sub": user.id, "email": user.email})
+    token = create_access_token({"sub": str(user.id), "email": user.email})
 
     return {"access_token": token}
 

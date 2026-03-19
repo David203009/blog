@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String, Text, ForeignKey
+from sqlalchemy import Column, Integer, String, Text, ForeignKey, DateTime, func
 from sqlalchemy.orm import relationship
 from src.core.database import Base
 
@@ -16,9 +16,12 @@ class Post(Base):
     author_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     category_id = Column(Integer, ForeignKey("categories.id"), nullable=True)
 
-    created_at = Column(Integer, nullable=False)
-    updated_at = Column(Integer, nullable=False)
-    published_at = Column(Integer, nullable=True)
+    created_at = Column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+    updated_at = Column(DateTime(timezone=True), nullable=True, onupdate=func.now())
+
+    published_at = Column(DateTime(timezone=True), nullable=True)
 
     # Relationships
     author = relationship("User", back_populates="posts")

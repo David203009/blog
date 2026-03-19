@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import IntegrityError
+
 from src.api.posts import router as posts_router
 from src.api.users import router as users_router
 from src.api.categories import router as categories_router

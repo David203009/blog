@@ -22,4 +22,7 @@ other commands
 > alembic downgrade -1   # revertir la última migración
 ```
 ## Pydantic
+Tool to define and validate data
 
+## Pyjwt - Passlib[bcrypt]
+Tools to hash password and generate token

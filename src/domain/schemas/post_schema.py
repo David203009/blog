@@ -7,8 +7,6 @@ class PostCreate(BaseModel):
     coverage_image_url: str | None = None
     author_id: int
     category_id: int | None = None
-    created_at: int
-    updated_at: int
 
 class UpdatePost(BaseModel):
     title: str | None = None
@@ -17,7 +15,6 @@ class UpdatePost(BaseModel):
     coverage_image_url: str | None = None
     status: int | None = None
     category_id: int | None = None
-    updated_at: int | None = None
     published_at: int | None = None
 
 class PostResponse(BaseModel):
@@ -30,6 +27,4 @@ class PostResponse(BaseModel):
     views_count: int
     author_id: int
     category_id: int | None = None
-    created_at: int
-    updated_at: int
     published_at: int | None = None
