@@ -9,6 +9,15 @@ from src.api.auth import router as auth_router
 
 app = FastAPI(title="Blog Api", version="1.0.0", description="A simple blog API built with FastAPI")
 
+# cors
+from fastapi.middleware.cors import CORSMiddleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 @app.exception_handler(IntegrityError)
 async def integrity_error_handler(request, exc):
     return JSONResponse(
