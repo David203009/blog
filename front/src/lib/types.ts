@@ -43,6 +43,15 @@ export interface RegisterRequest {
   last_name?: string;
 }
 
+export interface PostCreate {
+  title: string;
+  content: string;
+  slug: string;
+  coverage_image_url?: string;
+  author_id: number;
+  category_id?: number;
+}
+
 export interface TokenResponse {
   access_token: string;
   token_type: string;

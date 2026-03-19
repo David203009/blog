@@ -1,11 +1,12 @@
-import type { Post, Category, User, TokenResponse, RegisterRequest } from "./types";
+import type { Post, Category, User, TokenResponse, RegisterRequest, PostCreate } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
+  const { headers: optHeaders, ...restOptions } = options ?? {};
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: { "Content-Type": "application/json", ...options?.headers },
-    ...options,
+    headers: { "Content-Type": "application/json", ...optHeaders },
+    ...restOptions,
   });
 
   if (!res.ok) {
@@ -59,18 +60,30 @@ export const api = {
         headers: authHeaders(),
       }),
 
-    create: (data: {
-      title: string;
-      content: string;
-      slug: string;
-      coverage_image_url?: string;
-      author_id: number;
-      category_id?: number;
-    }): Promise<Post> =>
+    create: (data: PostCreate): Promise<Post> =>
       request("/post", {
         method: "POST",
         headers: authHeaders(),
         body: JSON.stringify(data),
+      }),
+
+    update: (id: number, data: PostCreate): Promise<Post> =>
+      request(`/post/${id}`, {
+        method: "PUT",
+        headers: authHeaders(),
+        body: JSON.stringify(data),
+      }),
+
+    remove: (id: number): Promise<Post> =>
+      request(`/post/${id}`, {
+        method: "DELETE",
+        headers: authHeaders(),
+      }),
+
+    changeStatus: (id: number, status: number): Promise<Post> =>
+      request(`/post/${id}/status?status=${status}`, {
+        method: "PATCH",
+        headers: authHeaders(),
       }),
   },
 
