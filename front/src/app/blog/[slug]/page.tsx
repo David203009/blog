@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!post) return { title: "Post not found" };
     return {
       title: post.title,
-      description: post.content.slice(0, 160),
+      description: post.content.replace(/<[^>]+>/g, " ").slice(0, 160),
     };
   } catch {
     return { title: "Post not found" };
@@ -36,7 +36,8 @@ function formatDate(timestamp: number | null): string {
 }
 
 function readingTime(content: string): string {
-  const words = content.trim().split(/\s+/).length;
+  const text = content.replace(/<[^>]+>/g, " ");
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.ceil(words / 200));
   return `${minutes} min read`;
 }
@@ -144,15 +145,10 @@ export default async function PostPage({ params }: PageProps) {
               </div>
 
               {/* Content */}
-              <div className="prose-content">
-                {post.content.split("\n").map((paragraph, i) =>
-                  paragraph.trim() ? (
-                    <p key={i}>{paragraph}</p>
-                  ) : (
-                    <br key={i} />
-                  ),
-                )}
-              </div>
+              <div
+                className="prose-content"
+                dangerouslySetInnerHTML={{ __html: post.content }}
+              />
             </div>
           </div>
         </article>

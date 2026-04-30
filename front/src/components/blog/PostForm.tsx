@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ImageIcon, Link2, AlertCircle, Tag } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { RichTextEditor } from "@/components/ui/RichTextEditor";
 import { api } from "@/lib/api";
 import type { Post, Category, PostCreate } from "@/lib/types";
 
@@ -66,7 +67,7 @@ export function PostForm({ authorId, initial }: PostFormProps) {
 
     if (!form.title.trim()) { setError("Title is required."); return; }
     if (!form.slug.trim()) { setError("Slug is required."); return; }
-    if (!form.content.trim()) { setError("Content is required."); return; }
+    if (!form.content || form.content === "<p></p>") { setError("Content is required."); return; }
 
     const payload: PostCreate = {
       title: form.title.trim(),
@@ -123,16 +124,9 @@ export function PostForm({ authorId, initial }: PostFormProps) {
 
       <div className="flex flex-col gap-1.5">
         <label className="text-sm font-medium text-gray-700">Content</label>
-        <textarea
+        <RichTextEditor
           value={form.content}
-          onChange={set("content")}
-          rows={16}
-          placeholder="Write your post here…"
-          required
-          className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900
-            placeholder:text-gray-400 bg-white
-            focus:outline-none focus:ring-2 focus:ring-[#0077CC]/20 focus:border-[#0077CC]
-            hover:border-[#A1A1AA] transition-all duration-200 resize-y"
+          onChange={(html) => setForm((prev) => ({ ...prev, content: html }))}
         />
       </div>
 
